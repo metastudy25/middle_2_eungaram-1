@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>은가람중 2학년 · Lesson 3 Reading 학습</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1117;
+  --panel:#161b28;
+  --panel2:#1c2333;
+  --ink:#e7ecf5;
+  --muted:#8a94a8;
+  --line:#2a3346;
+  --gold:#f5b942;
+  --mint:#4fd6b8;
+  --violet:#8b7cf6;
+  --rose:#ff6b8b;
+  --blue:#5aa9ff;
+  --ok:#3ddc97;
+  --bad:#ff5c6c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:'Malgun Gothic','맑은 고딕','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased}
+body{background:
+  radial-gradient(1200px 600px at 80% -10%, rgba(139,124,246,.18), transparent 60%),
+  radial-gradient(900px 500px at -10% 20%, rgba(79,214,184,.12), transparent 55%),
+  var(--bg);
+  min-height:100vh;padding-bottom:80px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+
+/* Header */
+header.top{padding:34px 0 14px;text-align:center}
+.brand{font-family:'Fraunces',serif;font-weight:900;font-size:13px;letter-spacing:.35em;color:var(--gold);text-transform:uppercase}
+header.top h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(28px,5vw,46px);line-height:1.05;margin:8px 0}
+header.top p{color:var(--muted);font-size:14px}
+.divider{width:60px;height:3px;background:var(--gold);margin:14px auto 0;border-radius:3px}
+
+/* Tabs */
+nav.tabs{position:sticky;top:0;z-index:50;background:rgba(13,17,23,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:18px}
+.tabs-inner{max-width:1000px;margin:0 auto;display:flex;gap:6px;padding:10px 12px;overflow-x:auto;scrollbar-width:none}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13px;transition:.18s;white-space:nowrap}
+.tab:hover{border-color:var(--gold);color:var(--ink)}
+.tab.active{background:linear-gradient(135deg,var(--gold),#ffce6b);color:#1a1300;border-color:transparent}
+
+section.view{display:none;padding-top:26px}
+section.view.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.shead{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.shead .n{font-family:'Fraunces',serif;font-weight:900;font-size:40px;color:var(--line);line-height:1}
+.shead h2{font-family:'Fraunces',serif;font-size:24px;font-weight:900}
+.shead p{color:var(--muted);font-size:13px;margin-top:3px}
+
+.passage-pick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.pp{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:700;font-size:13px;transition:.15s}
+.pp:hover{color:var(--ink);border-color:var(--mint)}
+.pp.active{background:var(--mint);color:#04231c;border-color:transparent}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.btn{border:none;border-radius:10px;padding:11px 18px;font-weight:800;cursor:pointer;font-size:14px;font-family:inherit;transition:.15s}
+.btn.gold{background:var(--gold);color:#1a1300}
+.btn.mint{background:var(--mint);color:#04231c}
+.btn.violet{background:var(--violet);color:#fff}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+
+/* ===== FLASHCARD (Quizlet style) ===== */
+.fc-stage{perspective:1600px;margin:10px auto 0;max-width:620px}
+.flashcard{position:relative;width:100%;height:300px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.2,.2,1);cursor:pointer}
+.flashcard.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;border:1px solid var(--line)}
+.face .lab{position:absolute;top:16px;left:20px;font-size:11px;letter-spacing:.2em;font-weight:800;color:var(--muted);text-transform:uppercase}
+.fc-li .sp{cursor:pointer;transition:.15s}
+.fc-li .sp:hover{color:var(--gold)}
+.face.front{background:linear-gradient(160deg,var(--panel2),var(--panel))}
+.face.front .term{font-family:'Fraunces',serif;font-size:clamp(30px,6vw,52px);font-weight:900;text-align:center}
+.face.back{background:linear-gradient(160deg,#1b2a26,#15201d);transform:rotateY(180deg)}
+.face.back .mean{font-size:clamp(22px,5vw,36px);font-weight:700;text-align:center;color:var(--mint);font-family:'Malgun Gothic','맑은 고딕',sans-serif}
+.fc-bar{display:flex;align-items:center;justify-content:space-between;margin-top:18px;gap:12px}
+.fc-count{font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:14px}
+.fc-nav{display:flex;gap:10px}
+.iconbtn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer;transition:.15s}
+.iconbtn:hover{border-color:var(--gold);color:var(--gold)}
+.progress{height:6px;background:var(--panel2);border-radius:6px;overflow:hidden;margin-top:14px}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--gold));width:0;transition:.3s}
+.fc-modes{display:flex;gap:8px;justify-content:center;margin-bottom:6px}
+.fc-hint{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
+/* 1차 학습 분류 */
+.fc-guide{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.fc-guide-row{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--ink)}
+.fc-dir{flex:0 0 auto;font-weight:800;font-size:13px;padding:4px 10px;border-radius:8px}
+.fc-dir.left{background:rgba(255,92,108,.15);color:var(--rose)}
+.fc-dir.up{background:rgba(90,169,255,.15);color:var(--blue)}
+.fc-dir.right{background:rgba(61,220,151,.15);color:var(--ok)}
+.fc-roundbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.fc-sort{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.fc-sort .btn{flex:1;min-width:120px}
+.btn.sort-left{background:var(--rose);color:#2a0008}
+.btn.sort-up{background:var(--blue);color:#021a30}
+.btn.sort-right{background:var(--ok);color:#04231c}
+/* 드래그 분류 */
+.fc-dropguide{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.drop-zone{flex:1;text-align:center;padding:10px 6px;border-radius:10px;font-weight:800;font-size:13px;border:1px dashed var(--line);transition:.15s}
+.drop-zone.left{color:var(--rose)} .drop-zone.up{color:var(--blue)} .drop-zone.right{color:var(--ok)}
+.drop-zone.left.hot{background:rgba(255,92,108,.2);border-color:var(--rose)}
+.drop-zone.up.hot{background:rgba(90,169,255,.2);border-color:var(--blue)}
+.drop-zone.right.hot{background:rgba(61,220,151,.2);border-color:var(--ok)}
+.flashcard.dragging{transition:none;cursor:grabbing;touch-action:none}
+.flashcard.flyout{transition:transform .35s ease, opacity .35s ease}
+.fc-result-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;text-align:center}
+.fc-result-card h3{font-family:'Fraunces',serif;font-size:26px;margin-bottom:14px}
+.fc-stat{display:flex;gap:10px;justify-content:center;margin:16px 0;flex-wrap:wrap}
+.fc-stat .box{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 18px;min-width:90px}
+.fc-stat .box b{display:block;font-family:'JetBrains Mono',monospace;font-size:26px}
+.fc-stat .box span{font-size:11px;color:var(--muted)}
+.fc-stat .box.l b{color:var(--rose)} .fc-stat .box.u b{color:var(--blue)} .fc-stat .box.r b{color:var(--ok)}
+.fc-list{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:640px){.fc-list{grid-template-columns:1fr}}
+.fc-li{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;font-size:14px}
+.fc-li b{font-family:'Fraunces',serif;font-weight:600}
+.fc-li span{color:var(--mint)}
+
+/* ===== 직독직해 ===== */
+.dd-sent{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.dd-sent .num{font-family:'Fraunces',serif;font-weight:900;color:var(--gold);font-size:13px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.dd-redo{font-family:'Malgun Gothic',sans-serif;font-weight:700;font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer;transition:.15s}
+.dd-redo:hover{border-color:var(--violet);color:var(--violet)}
+.dd-full-en{font-family:'Fraunces',serif;font-size:18px;line-height:1.6;color:var(--ink);margin-bottom:6px;cursor:pointer;transition:.15s}
+.dd-full-en:hover{color:var(--gold)}
+.dd-full-ko{font-size:14px;color:var(--muted);margin-bottom:12px}
+.dd-chunk-row{display:flex;gap:10px;align-items:stretch;margin-bottom:6px;flex-wrap:wrap}
+.dd-cell{flex:1;min-width:0;border-radius:10px;padding:10px 12px;cursor:pointer;transition:.15s;border:1px solid var(--line);user-select:none}
+.dd-cell.en{background:var(--bg);font-family:'Fraunces',serif;font-size:15px}
+.dd-cell.ko{background:var(--bg);font-size:14px;color:var(--mint)}
+.dd-cell.en:hover{border-color:var(--violet)}
+.dd-cell.ko:hover{border-color:var(--mint)}
+.dd-cell .masked{color:var(--muted);font-style:italic;font-size:13px}
+.dd-cell.revealed.en{background:rgba(139,124,246,.12);border-color:var(--violet)}
+.dd-cell.revealed.ko{background:rgba(79,214,184,.12);border-color:var(--mint)}
+.dd-slash{display:flex;align-items:center;color:var(--violet);font-weight:900;font-size:18px}
+.dd-mode{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.dd-legend{font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.6}
+
+/* ===== 영작 ===== */
+.wr-item{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.wr-ko{font-size:16px;font-weight:600;margin-bottom:6px}
+.wr-hint{font-size:12px;color:var(--gold);margin-bottom:10px}
+.wr-item textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:12px;font-family:'Fraunces',serif;font-size:16px;resize:vertical;min-height:54px}
+.wr-item textarea:focus{outline:none;border-color:var(--mint)}
+.wr-ans{margin-top:10px;padding:12px;background:rgba(79,214,184,.08);border:1px solid rgba(79,214,184,.3);border-radius:10px;font-family:'Fraunces',serif;font-size:16px;color:var(--mint);display:none}
+.wr-ans.show{display:block}
+.wr-result{margin-top:10px}
+.wr-diff-box{padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;font-size:15px;line-height:2}
+.wr-diff-row{margin:2px 0}
+.wr-diff-row b{color:var(--muted);font-size:12px;margin-right:6px}
+.d-ok{color:var(--ok)}
+.d-wrong{color:var(--bad);text-decoration:line-through;text-decoration-color:rgba(255,92,108,.5)}
+.d-wrong sub{color:var(--ok);text-decoration:none;font-size:.75em;margin-left:2px}
+.d-miss{color:var(--gold)}
+.d-extra{color:var(--bad);font-style:italic}
+.d-answer{color:var(--mint);font-family:'Fraunces',serif}
+.wr-diff{font-size:12px;color:var(--muted);margin-top:6px}
+.wr-mode{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+/* scramble */
+.scr-bank,.scr-slot{display:flex;flex-wrap:wrap;gap:6px;min-height:46px;padding:10px;border-radius:10px;margin-top:8px}
+.scr-slot{background:var(--bg);border:1px dashed var(--line)}
+.scr-bank{background:var(--panel)}
+.word{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;font-family:'Fraunces',serif;font-size:15px;transition:.12s;user-select:none}
+.word:hover{border-color:var(--mint);transform:translateY(-1px)}
+.scr-check{margin-top:8px}
+.correct-flash{animation:ok .5s}
+@keyframes ok{0%,100%{background:var(--bg)}50%{background:rgba(61,220,151,.25)}}
+
+/* ===== 문법 게임 ===== */
+.gm-score{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.gm-score .box{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 16px;text-align:center}
+.gm-score .box b{display:block;font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--gold)}
+.gm-score .box span{font-size:11px;color:var(--muted)}
+.gm-q{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
+.gm-tag{font-size:11px;font-weight:800;color:var(--violet);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.gm-q .qt{font-size:16px;line-height:1.6;margin-bottom:14px}
+.gm-q .qt code{background:var(--bg);padding:2px 6px;border-radius:5px;color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:14px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer;color:var(--ink);font-size:15px;transition:.12s;font-family:inherit}
+.opt:hover{border-color:var(--violet)}
+.opt.correct{background:rgba(61,220,151,.18);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.wrong{background:rgba(255,92,108,.16);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.gm-exp{margin-top:10px;padding:12px;border-radius:10px;background:rgba(245,185,66,.08);border:1px solid rgba(245,185,66,.3);font-size:13px;color:var(--ink);display:none}
+.gm-exp.show{display:block}
+.gm-exp b{color:var(--gold)}
+.gm-result{text-align:center;padding:30px}
+.gm-result h3{font-family:'Fraunces',serif;font-size:30px;margin-bottom:8px}
+.gm-result .big{font-family:'JetBrains Mono',monospace;font-size:54px;font-weight:700;color:var(--gold)}
+
+/* ===== 변형문제 ===== */
+.vt-passage-box{background:var(--panel2);border:1px solid var(--violet);border-radius:14px;padding:20px;margin-bottom:20px}
+.vt-passage-title{font-weight:800;color:var(--violet);font-size:14px;margin-bottom:10px}
+.vt-passage-full{font-family:'Fraunces',serif;font-size:16px;line-height:1.75;color:var(--ink)}
+.vt-q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
+.vt-q .num{font-family:'Fraunces',serif;font-weight:900;color:var(--gold);font-size:15px;margin-bottom:6px}
+.vt-q .type{font-size:11px;font-weight:800;color:var(--mint);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.vt-q .q{font-size:16px;font-weight:700;line-height:1.6;margin-bottom:10px}
+.vt-sentence{background:var(--bg);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 10px 10px 0;font-family:'Fraunces',serif;font-size:16px;line-height:1.6;margin-bottom:12px;color:var(--ink)}
+.vt-opts{margin-bottom:10px}
+.vt-opt{padding:7px 0;font-size:15px;line-height:1.5}
+.vt-ans-btn{font-size:12px}
+.vt-ans{margin-top:10px;padding:12px;background:rgba(79,214,184,.08);border:1px solid rgba(79,214,184,.3);border-radius:10px;font-size:14px;color:var(--mint);display:none;line-height:1.6}
+.vt-ans.show{display:block}
+
+footer{text-align:center;color:var(--muted);font-size:12px;padding:40px 0 10px;margin-top:30px;border-top:1px solid var(--line)}
+.sig{font-family:'Fraunces',serif;color:var(--gold);font-weight:600}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">미사이든학원 · 이든관리형학습센터</div>
+  <h1>Lesson 3 · Reading</h1>
+  <p>은가람중학교 2학년 내신 대비 · Inventions by Accident</p>
+  <div class="divider"></div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab active" data-v="vocab">🃏 단어 카드</button>
+    <button class="tab" data-v="dd">📖 직독직해 게임</button>
+    <button class="tab" data-v="write">✍️ 영작</button>
+    <button class="tab" data-v="gram">🎮 문법 게임</button>
+    <button class="tab" data-v="var">📝 변형문제</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ===================== VOCAB ===================== -->
+<section class="view active" id="v-vocab">
+  <div class="shead"><div class="n">01</div><div><h2>단어 1차 학습</h2><p>뜻이 떠오르는 속도로 분류 → 3회 반복</p></div></div>
+
+  <!-- 시작 화면 -->
+  <div class="card" id="fcIntro">
+    <p style="color:var(--muted);line-height:1.8;margin-bottom:16px">
+      단어를 보고 <b style="color:var(--ink)">뒤집어 확인</b>한 뒤, 떠오른 속도에 따라 분류하세요.<br>
+      이 과정을 <b style="color:var(--gold)">3회 반복</b>하면서 모르는 단어를 집중적으로 익힙니다.</p>
+    <div class="fc-guide">
+      <div class="fc-guide-row"><span class="fc-dir left">⬅️ 왼쪽</span><span>틀렸거나 모름 / 아는데 생각이 안 남</span></div>
+      <div class="fc-guide-row"><span class="fc-dir up">⬆️ 위쪽</span><span>잠시 후(3초 내)에 떠오름</span></div>
+      <div class="fc-guide-row"><span class="fc-dir right">➡️ 오른쪽</span><span>보자마자(0.5초) 바로 떠오름</span></div>
+    </div>
+    <div class="fc-modes" style="margin-top:18px">
+      <button class="btn gold" id="fcDirEK" data-dir="ek">영어 → 한글</button>
+      <button class="btn ghost" id="fcDirKE" data-dir="ke">한글 → 영어</button>
+    </div>
+    <button class="btn gold" id="fcBegin" style="margin-top:8px">🎯 1차 학습 시작 (전체 45단어)</button>
+  </div>
+
+  <!-- 학습 화면 -->
+  <div id="fcPlay" style="display:none">
+    <div class="fc-roundbar">
+      <span class="pill" id="fcRound">1회차 / 3회</span>
+      <span class="fc-count" id="fcCount">1 / 45</span>
+      <span class="pill" id="fcTally">⬅️ 0 · ⬆️ 0 · ➡️ 0</span>
+    </div>
+    <div class="progress"><i id="fcProg"></i></div>
+    <div class="fc-stage">
+      <div class="flashcard" id="flashcard">
+        <div class="face front"><span class="lab" id="fcLabF">ENGLISH</span><div class="term" id="fcTerm">famous</div></div>
+        <div class="face back"><span class="lab">한글 뜻</span><div class="mean" id="fcMean">유명한</div></div>
+      </div>
+    </div>
+    <p class="fc-hint" id="fcFlipHint">👆 카드를 클릭해 뜻을 확인하세요</p>
+    <div class="fc-dropguide" id="fcDropGuide" style="display:none">
+      <span class="drop-zone left">⬅️ 모름</span>
+      <span class="drop-zone up">⬆️ 잠시 후</span>
+      <span class="drop-zone right">바로 떠오름 ➡️</span>
+    </div>
+    <p class="fc-hint" id="fcDragHint" style="display:none">카드를 잡아서 ⬅️왼쪽(모름) · ⬆️위(잠시 후) · ➡️오른쪽(바로)으로 밀어 보내세요</p>
+    <p class="fc-hint">키보드: ← (모름) · ↑ (잠시 후) · → (바로) · 스페이스(뒤집기)</p>
+  </div>
+
+  <!-- 라운드 결과 화면 -->
+  <div id="fcResult" style="display:none"></div>
+
+  <div class="fc-list" id="fcList"></div>
+</section>
+
+<!-- ===================== 직독직해 ===================== -->
+<section class="view" id="v-dd">
+  <div class="shead"><div class="n">02</div><div><h2>직독직해</h2><p>문장 단위 · 의미 단위(/)로 끊어 읽기 · 클릭하면 숨겨진 쪽이 보입니다</p></div></div>
+  <div class="passage-pick" id="ddPick"></div>
+  <div class="dd-mode">
+    <button class="btn violet" data-ddm="en2ko">영어 보고 → 해석 맞히기</button>
+    <button class="btn ghost" data-ddm="ko2en">한글 보고 → 영어 맞히기</button>
+    <button class="btn ghost" data-ddm="all">전체 보기</button>
+  </div>
+  <div class="dd-legend" id="ddLegend">💡 의미 단위별로 영어와 해석이 위아래로 짝지어 있습니다. 가려진 칸(회색 글씨)을 클릭하면 내용이 나타나고, 영어를 클릭하면 발음이 나옵니다. 🔊</div>
+  <div id="ddBody"></div>
+</section>
+
+<!-- ===================== 영작 ===================== -->
+<section class="view" id="v-write">
+  <div class="shead"><div class="n">03</div><div><h2>전체 지문 영작</h2><p>한글 → 영어 · 세 가지 방식으로 연습</p></div></div>
+  <div class="wr-mode">
+    <button class="btn gold" data-wm="scramble">🧩 단어 배열</button>
+    <button class="btn ghost" data-wm="hint">💡 힌트 영작</button>
+    <button class="btn ghost" data-wm="type">⌨️ 직접 영작</button>
+  </div>
+  <div class="passage-pick" id="wrPick"></div>
+  <div id="wrBody"></div>
+</section>
+
+<!-- ===================== 문법 게임 ===================== -->
+<section class="view" id="v-gram">
+  <div class="shead"><div class="n">04</div><div><h2>문법 게임</h2><p>시험 대비 퀴즈 · 수동태 / to부정사 / 관계대명사 / 접속사 / 분사</p></div></div>
+  <div class="card" id="gramHome">
+    <p style="color:var(--muted);margin-bottom:16px">Lesson 3 핵심 문법 <b style="color:var(--ink)" id="gramTotal">20</b>문제. 객관식으로 풀고 즉시 해설을 확인하세요. 틀린 문제는 마지막에 다시 복습할 수 있습니다.</p>
+    <div class="row">
+      <button class="btn violet" id="gramStart">🎮 게임 시작</button>
+      <button class="btn ghost" id="gramByType">유형별 보기</button>
+    </div>
+  </div>
+  <div id="gramPlay" style="display:none">
+    <div class="gm-score">
+      <div class="box"><b id="gsScore">0</b><span>점수</span></div>
+      <div class="box"><b id="gsStreak">0</b><span>연속 정답</span></div>
+      <div class="box"><b id="gsNum">1/20</b><span>진행</span></div>
+    </div>
+    <div id="gramQ"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:10px">
+      <button class="btn gold" id="gramNext" style="display:none">다음 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 변형문제 ===================== -->
+<section class="view" id="v-var">
+  <div class="shead"><div class="n">05</div><div><h2>변형문제</h2><p>지문별 5문항 · 내신 서술형·객관식 출제 유형</p></div></div>
+  <div class="passage-pick" id="vtPick"></div>
+  <div id="vtBody"></div>
+</section>
+
+</div>
+
+<footer>
+  미사이든학원 · 이든관리형학습센터 &nbsp;|&nbsp; The 8 Pillars 학습 시스템<br>
+  <span class="sig"> metastudy </span>
+</footer>
+
+<script>
+/* ============== DATA ============== */
+const VOCAB = [
+ ["famous","유명한"],["melt","녹이다, 녹다"],["chocolate bar","초콜릿 바"],["chip","조각"],
+ ["dough","반죽"],["create","만들어내다, 창조하다"],["scientist","과학자"],["drop","떨어뜨리다"],
+ ["flask","플라스크"],["experiment","실험하다"],["liquid","액체의"],["break","깨지다"],
+ ["piece","조각"],["hold together","붙어 있다, 결합되다"],["shape","모양"],["thanks to","~ 덕분에"],
+ ["invention","발명(품)"],["safety glass","안전유리"],["commonly","흔히"],["protect","보호하다"],
+ ["sharp","날카로운"],["accident","사고"],["factory worker","공장 노동자"],["spill","엎지르다"],
+ ["tablecloth","식탁보"],["manager","관리자"],["dirty spot","더러운 얼룩"],["clean","깨끗하게 하다"],
+ ["lamp oil","등유"],["finding","발견"],["dry cleaning","드라이클리닝"],["instead of","~ 대신에"],
+ ["worldwide","전 세계적으로"],["glue","접착제"],["weak","약한"],["heavy","무거운"],
+ ["failure","실패(작)"],["however","그러나"],["bookmark","책갈피"],["damage","손상시키다"],
+ ["light","가벼운"],["realize","깨닫다"],["actually","실제로, 사실"],["world-famous","세계적으로 유명한"],
+ ["common","흔한, 공통의"]
+];
+
+// passages: chunks = [ [en, ko], ... ]
+// 각 지문은 sentences[] 로 구성. 각 문장: {en, ko, chunks:[[영,해석]...]}
+const PASSAGES = [
+ {id:"p1", name:"① 초코칩 쿠키", title:"Chocolate Chip Cookies (1938)",
+  sentences:[
+   {en:"In 1938, Ms. Wakefield, a famous American cook, wanted to bake chocolate cookies, but didn't have enough time to melt chocolate.",
+    ko:"1938년에, 유명한 미국 요리사 Wakefield 씨는 초콜릿 쿠키를 굽고 싶었지만, 초콜릿을 녹일 충분한 시간이 없었다.",
+    chunks:[["In 1938,","1938년에"],["Ms. Wakefield, a famous American cook,","유명한 미국 요리사 Wakefield 씨는"],["wanted to bake chocolate cookies,","초콜릿 쿠키를 굽고 싶었다"],["but didn't have enough time","그러나 충분한 시간이 없었다"],["to melt chocolate.","초콜릿을 녹일"]]},
+   {en:"So, she cut a chocolate bar into small chips and mixed them with her dough.",
+    ko:"그래서 그녀는 초콜릿 바를 작은 조각으로 잘라 반죽과 섞었다.",
+    chunks:[["So, she cut a chocolate bar","그래서 그녀는 초콜릿 바를 잘랐다"],["into small chips","작은 조각으로"],["and mixed them with her dough.","그리고 그것들을 반죽과 섞었다"]]},
+   {en:"When the cookies were done, the chips weren't melted into the dough.",
+    ko:"쿠키가 다 구워졌을 때, 그 조각들은 반죽 속으로 녹지 않았다.",
+    chunks:[["When the cookies were done,","쿠키가 다 구워졌을 때"],["the chips weren't melted","그 조각들은 녹지 않았다"],["into the dough.","반죽 속으로"]]},
+   {en:"She created a new kind of cookies: chocolate chip cookies.",
+    ko:"그녀는 새로운 종류의 쿠키, 바로 초코칩 쿠키를 만들어냈다.",
+    chunks:[["She created a new kind of cookies:","그녀는 새로운 종류의 쿠키를 만들어냈다"],["chocolate chip cookies.","바로 초코칩 쿠키를"]]}
+  ]},
+ {id:"p2", name:"② 안전유리", title:"Safety Glass (1903)",
+  sentences:[
+   {en:"In 1903, a French scientist named Mr. Bénédictus dropped a glass flask while experimenting with liquid plastic in it.",
+    ko:"1903년에, Bénédictus 씨라는 한 프랑스 과학자가 안에 든 액체 플라스틱으로 실험하던 중에 유리 플라스크를 떨어뜨렸다.",
+    chunks:[["In 1903,","1903년에"],["a French scientist named Mr. Bénédictus","Bénédictus 씨라는 프랑스 과학자가"],["dropped a glass flask","유리 플라스크를 떨어뜨렸다"],["while experimenting with liquid plastic in it.","그 안의 액체 플라스틱으로 실험하던 중에"]]},
+   {en:"The glass broke but its pieces still held together in the shape of the flask thanks to the liquid plastic.",
+    ko:"유리는 깨졌지만, 그 조각들은 액체 플라스틱 덕분에 플라스크 모양으로 여전히 붙어 있었다.",
+    chunks:[["The glass broke","유리는 깨졌다"],["but its pieces still held together","그러나 그 조각들은 여전히 붙어 있었다"],["in the shape of the flask","플라스크 모양으로"],["thanks to the liquid plastic.","액체 플라스틱 덕분에"]]},
+   {en:"This discovery led to the invention of safety glass.",
+    ko:"이 발견은 안전유리의 발명으로 이어졌다.",
+    chunks:[["This discovery led to","이 발견은 ~로 이어졌다"],["the invention of safety glass.","안전유리의 발명으로"]]},
+   {en:"It is now commonly used in things like car windows to protect people from sharp pieces of glass in accidents.",
+    ko:"그것은 이제 사고에서 날카로운 유리 조각으로부터 사람들을 보호하기 위해 자동차 창문 같은 곳에 흔히 사용된다.",
+    chunks:[["It is now commonly used","그것은 이제 흔히 사용된다"],["in things like car windows","자동차 창문 같은 것에"],["to protect people","사람들을 보호하기 위해"],["from sharp pieces of glass","날카로운 유리 조각으로부터"],["in accidents.","사고에서"]]}
+  ]},
+ {id:"p3", name:"③ 드라이클리닝", title:"Dry Cleaning (1800s)",
+  sentences:[
+   {en:"In the 1800s, a factory worker in France spilled lamp oil on a tablecloth.",
+    ko:"1800년대에, 프랑스의 한 공장 노동자가 식탁보에 등유를 엎질렀다.",
+    chunks:[["In the 1800s,","1800년대에"],["a factory worker in France","프랑스의 한 공장 노동자가"],["spilled lamp oil on a tablecloth.","식탁보에 등유를 엎질렀다"]]},
+   {en:"The factory manager, Mr. Jolly, found that the dirty spot on the tablecloth was cleaned by the lamp oil.",
+    ko:"공장 관리자인 Jolly 씨는 식탁보의 더러운 얼룩이 등유에 의해 깨끗해진 것을 발견했다.",
+    chunks:[["The factory manager, Mr. Jolly,","공장 관리자인 Jolly 씨는"],["found that the dirty spot on the tablecloth","식탁보의 더러운 얼룩이 ~을 발견했다"],["was cleaned by the lamp oil.","등유에 의해 깨끗해진 것을"]]},
+   {en:"This finding led to the invention of dry cleaning, a new way of cleaning clothes which uses oil instead of water.",
+    ko:"이 발견은 물 대신 기름을 사용하는 새로운 옷 세탁 방법인 드라이클리닝의 발명으로 이어졌다.",
+    chunks:[["This finding led to","이 발견은 ~로 이어졌다"],["the invention of dry cleaning,","드라이클리닝의 발명으로"],["a new way of cleaning clothes","옷을 세탁하는 새로운 방법인"],["which uses oil instead of water.","물 대신 기름을 사용하는"]]},
+   {en:"Today, dry cleaning is used worldwide.",
+    ko:"오늘날, 드라이클리닝은 전 세계적으로 사용된다.",
+    chunks:[["Today, dry cleaning is used worldwide.","오늘날, 드라이클리닝은 전 세계적으로 사용된다"]]}
+  ]},
+ {id:"p4", name:"④ 포스트잇", title:"The Weak Glue (1968)",
+  sentences:[
+   {en:"In 1968, Spencer Silver created a special glue.",
+    ko:"1968년에, Spencer Silver는 특별한 접착제를 만들었다.",
+    chunks:[["In 1968,","1968년에"],["Spencer Silver created a special glue.","Spencer Silver는 특별한 접착제를 만들었다"]]},
+   {en:"It was very weak, so it could not hold heavy things.",
+    ko:"그것은 매우 약해서, 무거운 것을 지탱할 수 없었다.",
+    chunks:[["It was very weak,","그것은 매우 약했다"],["so it could not hold heavy things.","그래서 무거운 것을 지탱할 수 없었다"]]},
+   {en:"At first, Silver thought it was a failure.",
+    ko:"처음에, Silver는 그것이 실패작이라고 생각했다.",
+    chunks:[["At first, Silver thought","처음에 Silver는 생각했다"],["it was a failure.","그것이 실패작이라고"]]},
+   {en:"However, Arthur Fry had a different idea.",
+    ko:"그러나, Arthur Fry는 다른 생각을 가졌다.",
+    chunks:[["However,","그러나"],["Arthur Fry had a different idea.","Arthur Fry는 다른 생각을 가졌다"]]},
+   {en:"He put it on a small piece of paper to make a bookmark.",
+    ko:"그는 책갈피를 만들기 위해 그것을 작은 종이 조각에 발랐다.",
+    chunks:[["He put it on a small piece of paper","그는 그것을 작은 종이 조각에 발랐다"],["to make a bookmark.","책갈피를 만들기 위해"]]},
+   {en:"When he used the bookmark in his favorite book, it was not damaged at all because the glue was very light.",
+    ko:"그가 좋아하는 책에 그 책갈피를 사용했을 때, 접착제가 매우 가벼웠기 때문에 그것은 전혀 손상되지 않았다.",
+    chunks:[["When he used the bookmark","그가 그 책갈피를 사용했을 때"],["in his favorite book,","그가 좋아하는 책에"],["it was not damaged at all","그것은 전혀 손상되지 않았다"],["because the glue was very light.","접착제가 매우 가벼웠기 때문에"]]},
+   {en:"Arthur realized that it was actually a great invention.",
+    ko:"Arthur는 그것이 사실 훌륭한 발명품이라는 것을 깨달았다.",
+    chunks:[["Arthur realized","Arthur는 깨달았다"],["that it was actually a great invention.","그것이 사실 훌륭한 발명품이라는 것을"]]},
+   {en:"Later, this weak glue became the world-famous Post-it notes.",
+    ko:"나중에, 이 약한 접착제는 세계적으로 유명한 포스트잇이 되었다.",
+    chunks:[["Later, this weak glue became","나중에, 이 약한 접착제는 ~이 되었다"],["the world-famous Post-it notes.","세계적으로 유명한 포스트잇"]]}
+  ]}
+];
+// full 텍스트 생성 (변형문제 지문 제시용)
+PASSAGES.forEach(p=>p.full=p.sentences.map(s=>s.en).join(' '));
+
+// 영작 sentences (한글, 정답, 힌트, 출처)
+const WRITE = [
+ {ko:"그녀는 초콜릿을 녹일 충분한 시간이 없었다.", en:"She didn't have enough time to melt chocolate.", hint:"have enough time to + 동사원형"},
+ {ko:"그래서 그녀는 초콜릿 바를 작은 조각으로 잘랐다.", en:"So she cut a chocolate bar into small chips.", hint:"cut A into B (A를 B로 자르다)"},
+ {ko:"쿠키가 다 구워졌을 때, 그 조각들은 반죽 속으로 녹지 않았다.", en:"When the cookies were done, the chips weren't melted into the dough.", hint:"수동태 부정 + 접속사 when"},
+ {ko:"그녀는 새로운 종류의 쿠키를 만들어냈다.", en:"She created a new kind of cookies.", hint:"a kind of (~의 종류)"},
+ {ko:"한 프랑스 과학자가 액체 플라스틱으로 실험하던 중에 유리 플라스크를 떨어뜨렸다.", en:"A French scientist dropped a glass flask while experimenting with liquid plastic.", hint:"while + ~ing (분사구문)"},
+ {ko:"그 조각들은 액체 플라스틱 덕분에 여전히 붙어 있었다.", en:"Its pieces still held together thanks to the liquid plastic.", hint:"hold together / thanks to"},
+ {ko:"이 발견은 안전유리의 발명으로 이어졌다.", en:"This discovery led to the invention of safety glass.", hint:"lead to + 명사"},
+ {ko:"그것은 사람들을 보호하기 위해 흔히 사용된다.", en:"It is commonly used to protect people.", hint:"수동태(be used) + to부정사 목적"},
+ {ko:"식탁보의 더러운 얼룩이 등유에 의해 깨끗해졌다.", en:"The dirty spot on the tablecloth was cleaned by the lamp oil.", hint:"수동태 be cleaned by"},
+ {ko:"드라이클리닝은 물 대신 기름을 사용한다.", en:"Dry cleaning uses oil instead of water.", hint:"instead of (~ 대신에)"},
+ {ko:"오늘날 드라이클리닝은 전 세계적으로 사용된다.", en:"Today dry cleaning is used worldwide.", hint:"현재 수동태"},
+ {ko:"그것은 너무 약해서 무거운 것을 지탱할 수 없었다.", en:"It was so weak that it could not hold heavy things.", hint:"so + 형용사 + that (너무 ~해서 …하다)"},
+ {ko:"처음에 Silver는 그것이 실패작이라고 생각했다.", en:"At first, Silver thought it was a failure.", hint:"thought (that) 절"},
+ {ko:"그는 책갈피를 만들기 위해 그것을 작은 종이에 발랐다.", en:"He put it on a small piece of paper to make a bookmark.", hint:"to부정사 목적"},
+ {ko:"이 약한 접착제는 세계적으로 유명한 포스트잇이 되었다.", en:"This weak glue became the world-famous Post-it notes.", hint:"become + 명사"}
+];
+
+// 문법 퀴즈
+const GRAMMAR = [
+ {type:"수동태", q:"When the cookies were done, the chips ____ into the dough. (조각들이 녹지 않았다)", opts:["didn't melt","weren't melted","don't melt","aren't melting"], a:1, exp:"주어(chips)가 '녹임을 당하는' 대상이므로 수동태. 부정은 be동사 뒤에 not → <b>weren't melted</b>."},
+ {type:"수동태", q:"The dirty spot ____ by the lamp oil. (얼룩이 등유에 의해 깨끗해졌다)", opts:["cleaned","was cleaned","was cleaning","cleans"], a:1, exp:"행위자가 by로 표시되고 주어가 동작의 대상 → 과거 수동태 <b>was cleaned</b>."},
+ {type:"수동태", q:"Today, dry cleaning ____ worldwide.", opts:["uses","is using","is used","used"], a:2, exp:"드라이클리닝은 '사용되는' 것 → 현재 수동태 <b>is used</b>."},
+ {type:"to부정사", q:"She didn't have enough time ____ chocolate.", opts:["melt","melting","to melt","melted"], a:2, exp:"명사(time)를 꾸미는 형용사적 용법 to부정사 → <b>to melt</b>."},
+ {type:"to부정사", q:"Safety glass is used ____ people from sharp pieces of glass. (보호하기 위해)", opts:["protect","to protect","protecting","protected"], a:1, exp:"'~하기 위해'라는 목적 → 부사적 용법 <b>to protect</b>."},
+ {type:"to부정사", q:"He put it on paper ____ a bookmark.", opts:["make","to make","made","making"], a:1, exp:"책갈피를 만들기 '위해' → 목적의 to부정사 <b>to make</b>."},
+ {type:"관계대명사", q:"a new way of cleaning clothes ____ uses oil instead of water.", opts:["who","which","whose","where"], a:1, exp:"선행사가 사물(way)이고 뒤 문장의 주어 역할 → 주격 관계대명사 <b>which</b>."},
+ {type:"관계대명사", q:"다음 빈칸에 알맞은 것은? a French scientist ____ Mr. Bénédictus", opts:["named","naming","name","is named"], a:0, exp:"'~라는 이름의'를 뜻하는 과거분사 <b>named</b>가 scientist를 뒤에서 수식."},
+ {type:"접속사", q:"____ the cookies were done, the chips weren't melted. (~할 때)", opts:["Because","When","Although","If"], a:1, exp:"'~했을 때'라는 시간 → <b>When</b>."},
+ {type:"접속사", q:"It was not damaged ____ the glue was very light. (~때문에)", opts:["so","but","because","when"], a:2, exp:"이유를 나타내는 접속사 <b>because</b>."},
+ {type:"접속사", q:"It was very weak, ____ it could not hold heavy things. (그래서)", opts:["so","because","but","or"], a:0, exp:"결과를 이끄는 접속사 <b>so</b> (그래서)."},
+ {type:"분사", q:"He dropped a flask while ____ with liquid plastic.", opts:["experiment","experimented","experimenting","to experiment"], a:2, exp:"while + 현재분사(~ing) 분사구문 → <b>experimenting</b>."},
+ {type:"분사", q:"its pieces still ____ in the shape of the flask. (붙어 있었다)", opts:["held together","were held together","holding","hold"], a:0, exp:"hold together는 '서로 붙어 있다'는 자동사적 의미, 과거 → <b>held together</b>."},
+ {type:"수동태", q:"빈칸: The glass flask ____ by the scientist. (떨어뜨려졌다)", opts:["dropped","was dropped","is dropped","drops"], a:1, exp:"플라스크가 떨어뜨림을 당함 → 과거 수동태 <b>was dropped</b>."},
+ {type:"to부정사", q:"Ms. Wakefield wanted ____ chocolate cookies.", opts:["bake","baking","to bake","baked"], a:2, exp:"want는 to부정사를 목적어로 취함 → <b>to bake</b>."},
+ {type:"어휘/구문", q:"They held together ____ the liquid plastic. (~ 덕분에)", opts:["because","thanks to","instead of","in order"], a:1, exp:"'~ 덕분에' → <b>thanks to</b> (뒤에 명사)."},
+ {type:"어휘/구문", q:"Dry cleaning uses oil ____ water. (~ 대신에)", opts:["thanks to","instead of","because of","in front of"], a:1, exp:"'~ 대신에' → <b>instead of</b>."},
+ {type:"구문", q:"It was ____ weak ____ it could not hold heavy things.", opts:["too / to","so / that","such / that","very / so"], a:1, exp:"'너무 ~해서 …하다' → <b>so + 형용사 + that</b>."},
+ {type:"수동태", q:"Safety glass ____ commonly ____ in car windows. 알맞은 형태는?", opts:["is / used","is / using","has / used","are / used"], a:0, exp:"주어가 단수(glass)이고 수동태 → <b>is used</b>."},
+ {type:"분사", q:"Arthur realized ____ it was a great invention.", opts:["what","that","which","who"], a:1, exp:"동사 realized의 목적어절을 이끄는 접속사 <b>that</b>."},
+ {type:"to부정사", q:"She cut a bar into chips ____ them with dough. 문맥상 어색한 것은? (실제 본문은 'and mixed')", opts:["and mixed","to mix","and mix","mixing"], a:0, exp:"본문은 등위접속 'and mixed'가 자연스럽다. 나머지는 목적/분사 변형. 정답(본문일치)=<b>and mixed</b>."}
+];
+
+// 변형문제 (지문별 5개) — q:질문, sentence:완전한 영어 문장(빈칸 포함), opts:선택지, ans:정답해설
+const VARIANTS = {
+ p1:[
+  {type:"내용일치", q:"윗글의 내용과 일치하지 <u>않는</u> 것은?", opts:["Wakefield 씨는 유명한 미국 요리사였다.","그녀는 초콜릿 쿠키를 굽고 싶어 했다.","그녀는 초콜릿을 녹일 시간이 충분했다.","그녀는 초콜릿 바를 작은 조각으로 잘랐다."], ans:"③ — 본문은 didn't have enough time(시간이 충분하지 <u>않았다</u>)이므로 ③이 불일치."},
+  {type:"빈칸추론", q:"빈칸에 들어갈 말로 가장 적절한 것은?", sentence:"When the cookies were done, the chips ____ into the dough.", opts:["melted","weren't melted","were melting","melt"], ans:"② weren't melted — 조각들이 녹지 않고 그대로 남아 초코칩 쿠키가 탄생했다."},
+  {type:"서술형", q:"다음 우리말에 맞게 영어로 쓰시오. (조건: cut, into 사용)", sentence:"우리말: 그녀는 초콜릿 바를 작은 조각으로 잘랐다.", opts:null, ans:"She cut a chocolate bar into small chips."},
+  {type:"어휘", q:"밑줄 친 단어의 뜻이 바르지 <u>않은</u> 것은?", opts:["bake — 굽다","dough — 반죽","melt — 녹이다","create — 파괴하다"], ans:"④ — create는 '만들어내다, 창조하다'. '파괴하다'는 destroy."},
+  {type:"제목", q:"윗글의 제목으로 가장 적절한 것은?", opts:["The History of Chocolate","An Accidental Invention: Chocolate Chip Cookies","How to Melt Chocolate Fast","The Best American Cook"], ans:"② — 시간 부족이라는 우연으로 초코칩 쿠키가 발명된 이야기."}
+ ],
+ p2:[
+  {type:"내용일치", q:"윗글의 내용과 일치하는 것은?", opts:["플라스크는 깨지지 않았다.","조각들이 액체 플라스틱 덕분에 붙어 있었다.","과학자는 미국인이었다.","안전유리는 1938년에 발명되었다."], ans:"② — 유리는 깨졌지만(broke) 액체 플라스틱 덕분에 조각들이 붙어 있었다."},
+  {type:"빈칸추론", q:"빈칸에 알맞은 것은?", sentence:"Safety glass is used to protect people ____ sharp pieces of glass.", opts:["from","to","with","of"], ans:"① from — protect A from B (B로부터 A를 보호하다)."},
+  {type:"어순배열", q:"다음 단어를 바르게 배열하여 완전한 문장을 만드시오.", sentence:"단어: ( led / This / to / discovery / the invention of safety glass )", opts:null, ans:"This discovery led to the invention of safety glass."},
+  {type:"지칭추론", q:"다음 문장에서 It이 가리키는 것은?", sentence:"It is now commonly used in things like car windows.", opts:["the flask","liquid plastic","safety glass","the scientist"], ans:"③ safety glass — 앞 문장에서 발명된 안전유리를 가리킨다."},
+  {type:"서술형", q:"우리말에 맞게 빈칸을 채워 완전한 문장을 만드시오. (안전유리는 사고에서 사람들을 보호한다.)", sentence:"Safety glass ____ people in accidents.", opts:null, ans:"protects — 주어가 3인칭 단수이고 현재시제이므로 protects."}
+ ],
+ p3:[
+  {type:"내용일치", q:"윗글의 내용과 일치하지 <u>않는</u> 것은?", opts:["공장 노동자가 등유를 엎질렀다.","얼룩이 등유에 의해 깨끗해졌다.","Jolly 씨가 이 사실을 발견했다.","얼룩은 물로 깨끗해졌다."], ans:"④ — 물이 아니라 등유(lamp oil)로 얼룩이 깨끗해졌다."},
+  {type:"빈칸추론", q:"빈칸에 알맞은 것은?", sentence:"Dry cleaning uses oil ____ water.", opts:["thanks to","instead of","because of","in front of"], ans:"② instead of — '~ 대신에'."},
+  {type:"어법", q:"어법상 어색한 부분을 바르게 고친 것은?", sentence:"The dirty spot was ①clean ②by ③the ④lamp oil.", opts:["① clean → cleaned","② by → with","③ the 삭제","④ oil → oils"], ans:"① — 수동태이므로 was cleaned가 되어야 한다."},
+  {type:"서술형", q:"우리말에 맞게 영작하시오.", sentence:"우리말: 드라이클리닝은 전 세계적으로 사용된다.", opts:null, ans:"Dry cleaning is used worldwide."},
+  {type:"요지", q:"이 글의 요지로 가장 적절한 것은?", opts:["등유는 위험하다.","우연한 발견이 드라이클리닝의 발명으로 이어졌다.","식탁보를 관리하는 방법.","공장 노동의 어려움."], ans:"② — 우연히 쏟은 등유가 드라이클리닝 발명으로 이어진 이야기."}
+ ],
+ p4:[
+  {type:"내용일치", q:"윗글의 내용과 일치하는 것은?", opts:["Silver의 접착제는 매우 강했다.","Silver는 처음부터 성공이라고 생각했다.","Arthur Fry가 그것으로 책갈피를 만들었다.","포스트잇은 실패한 발명품이다."], ans:"③ — Arthur Fry가 약한 접착제로 책갈피를 만들었다."},
+  {type:"빈칸추론", q:"빈칸에 알맞은 것은?", sentence:"It was very weak, ____ it could not hold heavy things.", opts:["so","but","because","or"], ans:"① so — 결과를 이끄는 접속사(그래서)."},
+  {type:"어휘", q:"문맥상 failure와 의미가 반대인 단어는?", opts:["mistake","success","problem","accident"], ans:"② success (성공) ↔ failure (실패)."},
+  {type:"서술형", q:"우리말에 맞게 영작하시오. (조건: so ~ that 사용)", sentence:"우리말: 그것은 너무 약해서 무거운 것을 지탱할 수 없었다.", opts:null, ans:"It was so weak that it could not hold heavy things."},
+  {type:"순서배열", q:"사건이 일어난 순서대로 바르게 배열한 것은?", sentence:"(A) 그것이 포스트잇이 되었다.  (B) Silver가 약한 접착제를 만들었다.  (C) Arthur가 그것을 책갈피로 사용했다.", opts:["A - B - C","B - C - A","C - B - A","B - A - C"], ans:"② B - C - A — 접착제 발명 → 책갈피 사용 → 포스트잇 탄생."}
+ ]
+};
+
+/* ============== TABS ============== */
+document.querySelectorAll('.tab').forEach(t=>{
+  t.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('v-'+t.dataset.v).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+});
+
+/* ============== 음성 (원어민 발음) ============== */
+let voicesReady=false, enVoice=null;
+function pickVoice(){
+  const vs=speechSynthesis.getVoices();
+  // 미국/영국 영어 우선
+  enVoice = vs.find(v=>/en-US/i.test(v.lang)) || vs.find(v=>/en-GB/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null;
+  voicesReady=true;
+}
+if('speechSynthesis' in window){
+  pickVoice();
+  speechSynthesis.onvoiceschanged=pickVoice;
+}
+function speak(text, btn){
+  if(!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US'; u.rate=.9; u.pitch=1;
+  if(enVoice)u.voice=enVoice;
+  if(btn){btn.classList.add('playing');u.onend=()=>btn.classList.remove('playing');u.onerror=()=>btn.classList.remove('playing');}
+  speechSynthesis.speak(u);
+}
+
+/* ============== FLASHCARD · 1차 학습 (분류 + 3회 반복) ============== */
+const flashcard=document.getElementById('flashcard');
+let fcEng2Kor=true, fcFlipped=false;
+let fcRound=1, fcQueue=[], fcIdx=0, fcRoundTotal=0;
+let fcTally={left:0,up:0,right:0};
+// 누적 분류 결과: 단어 index -> 마지막 분류
+const fcStatus={};
+
+document.getElementById('fcDirEK').onclick=()=>{
+  fcEng2Kor=true;
+  document.getElementById('fcDirEK').className='btn gold';
+  document.getElementById('fcDirKE').className='btn ghost';
+};
+document.getElementById('fcDirKE').onclick=()=>{
+  fcEng2Kor=false;
+  document.getElementById('fcDirKE').className='btn gold';
+  document.getElementById('fcDirEK').className='btn ghost';
+};
+
+function fcStartRound(indices){
+  fcQueue=[...indices].sort(()=>Math.random()-.5);
+  fcRoundTotal=fcQueue.length;
+  fcIdx=0;
+  fcTally={left:0,up:0,right:0};
+  document.getElementById('fcIntro').style.display='none';
+  document.getElementById('fcResult').style.display='none';
+  document.getElementById('fcPlay').style.display='block';
+  renderFCCard();
+}
+function renderFCCard(){
+  const wIdx=fcQueue[fcIdx];
+  const pair=VOCAB[wIdx];
+  const term=fcEng2Kor?pair[0]:pair[1];
+  const mean=fcEng2Kor?pair[1]:pair[0];
+  document.getElementById('fcTerm').textContent=term;
+  document.getElementById('fcMean').textContent=mean;
+  document.getElementById('fcLabF').textContent=fcEng2Kor?'ENGLISH':'한글 뜻';
+  document.getElementById('fcRound').textContent=fcRound+'회차 / 3회';
+  document.getElementById('fcCount').textContent=(fcIdx+1)+' / '+fcRoundTotal;
+  document.getElementById('fcTally').textContent=`⬅️ ${fcTally.left} · ⬆️ ${fcTally.up} · ➡️ ${fcTally.right}`;
+  document.getElementById('fcProg').style.width=(fcIdx/fcRoundTotal*100)+'%';
+  fcFlipped=false; flashcard.classList.remove('flipped');
+  flashcard.style.transform=''; flashcard.style.opacity='';
+  document.getElementById('fcDropGuide').style.display='none';
+  document.getElementById('fcDragHint').style.display='none';
+  document.getElementById('fcFlipHint').style.display='block';
+}
+// 카드 클릭(드래그 아님): 뒤집기 + 영어면일 때 발음 + 드래그 안내 노출
+let fcDrag={active:false,moved:false,sx:0,sy:0,dx:0,dy:0};
+function fcShowDropGuide(){
+  document.getElementById('fcDropGuide').style.display='flex';
+  document.getElementById('fcDragHint').style.display='block';
+  document.getElementById('fcFlipHint').style.display='none';
+}
+flashcard.addEventListener('click',()=>{
+  if(fcDrag.moved){fcDrag.moved=false;return;} // 드래그 후의 click 무시
+  fcFlipped=!fcFlipped;
+  flashcard.classList.toggle('flipped',fcFlipped);
+  const showingEnglish = fcEng2Kor ? !fcFlipped : fcFlipped;
+  if(showingEnglish) speak(VOCAB[fcQueue[fcIdx]][0], null);
+  if(fcFlipped){
+    fcShowDropGuide();
+  }else{
+    // 다시 앞면으로 뒤집으면 안내 숨김 (자유롭게 여러 번 뒤집기 가능)
+    document.getElementById('fcDropGuide').style.display='none';
+    document.getElementById('fcDragHint').style.display='none';
+    document.getElementById('fcFlipHint').style.display='block';
+  }
+});
+
+// 포인터 드래그 (마우스/터치)
+flashcard.addEventListener('pointerdown',e=>{
+  if(!fcFlipped)return; // 뒤집어 확인한 뒤에만 드래그 분류
+  fcDrag.active=true; fcDrag.moved=false;
+  fcDrag.sx=e.clientX; fcDrag.sy=e.clientY; fcDrag.dx=0; fcDrag.dy=0;
+  flashcard.classList.add('dragging');
+  flashcard.setPointerCapture(e.pointerId);
+});
+flashcard.addEventListener('pointermove',e=>{
+  if(!fcDrag.active)return;
+  fcDrag.dx=e.clientX-fcDrag.sx; fcDrag.dy=e.clientY-fcDrag.sy;
+  if(Math.abs(fcDrag.dx)>6||Math.abs(fcDrag.dy)>6) fcDrag.moved=true;
+  const rot=fcDrag.dx*0.05;
+  // 뒤집힌 상태라 rotateY(180) 유지
+  flashcard.style.transform=`translate(${fcDrag.dx}px,${fcDrag.dy}px) rotate(${rot}deg) rotateY(180deg)`;
+  flashcard.style.opacity = 1 - Math.min(Math.max(Math.abs(fcDrag.dx),Math.abs(fcDrag.dy))/300,0.4);
+  // 핫존 하이라이트
+  const dir=fcDragDir();
+  document.querySelectorAll('.drop-zone').forEach(z=>z.classList.remove('hot'));
+  if(dir) document.querySelector('.drop-zone.'+dir).classList.add('hot');
+});
+function fcDragDir(){
+  const T=70;
+  if(fcDrag.dy < -T && Math.abs(fcDrag.dy)>=Math.abs(fcDrag.dx)) return 'up';
+  if(fcDrag.dx < -T) return 'left';
+  if(fcDrag.dx > T) return 'right';
+  return null;
+}
+function fcEndDrag(){
+  if(!fcDrag.active)return;
+  fcDrag.active=false;
+  flashcard.classList.remove('dragging');
+  document.querySelectorAll('.drop-zone').forEach(z=>z.classList.remove('hot'));
+  const dir=fcDragDir();
+  if(dir){
+    // 날아가는 애니메이션 후 분류
+    flashcard.classList.add('flyout');
+    const fx = dir==='left'?-window.innerWidth : dir==='right'?window.innerWidth : 0;
+    const fy = dir==='up'? -window.innerHeight : 0;
+    flashcard.style.transform=`translate(${fx}px,${fy}px) rotateY(180deg)`;
+    flashcard.style.opacity='0';
+    setTimeout(()=>{ flashcard.classList.remove('flyout'); fcSort(dir); },330);
+  }else{
+    // 원위치
+    flashcard.style.transform=fcFlipped?'rotateY(180deg)':'';
+    flashcard.style.opacity='';
+  }
+}
+flashcard.addEventListener('pointerup',fcEndDrag);
+flashcard.addEventListener('pointercancel',fcEndDrag);
+
+function fcSort(dir){
+  if(!fcFlipped) return; // 뒤집어 확인한 뒤에만 분류
+  const wIdx=fcQueue[fcIdx];
+  fcStatus[wIdx]=dir;
+  fcTally[dir]++;
+  fcIdx++;
+  if(fcIdx<fcRoundTotal){ renderFCCard(); }
+  else { fcShowResult(); }
+}
+
+function fcShowResult(){
+  document.getElementById('fcPlay').style.display='none';
+  const res=document.getElementById('fcResult');
+  res.style.display='block';
+  // 다음 라운드 대상: 이번 라운드에서 왼쪽/위쪽으로 분류된 단어들 (모르거나 느린 단어)
+  const review=fcQueue.filter(i=>fcStatus[i]==='left'||fcStatus[i]==='up');
+  const mastered=fcRoundTotal-review.length;
+  let body=`<div class="fc-result-card"><span class="pill">${fcRound}회차 완료</span>
+    <h3>${fcRound<3?fcRound+'회차 결과':'🏆 3회 반복 완료!'}</h3>
+    <div class="fc-stat">
+      <div class="box r"><b>${fcTally.right}</b><span>➡️ 바로 떠오름</span></div>
+      <div class="box u"><b>${fcTally.up}</b><span>⬆️ 잠시 후</span></div>
+      <div class="box l"><b>${fcTally.left}</b><span>⬅️ 모름</span></div>
+    </div>`;
+  if(fcRound<3){
+    if(review.length>0){
+      body+=`<p style="color:var(--muted);margin-bottom:16px">바로 떠오른 <b style="color:var(--ok)">${mastered}개</b>는 통과! 더 익혀야 할 <b style="color:var(--gold)">${review.length}개</b>를 ${fcRound+1}회차에서 다시 학습합니다.</p>
+        <button class="btn gold" id="fcNextRound">▶️ ${fcRound+1}회차 시작 (${review.length}단어)</button>`;
+    }else{
+      body+=`<p style="color:var(--ok);font-weight:700;margin-bottom:16px">모든 단어가 바로 떠올랐습니다! 🎉</p>
+        <button class="btn mint" id="fcRestart">🔁 처음부터 다시</button>`;
+    }
+  }else{
+    body+=`<p style="color:var(--muted);margin-bottom:16px">3회 반복 학습을 마쳤습니다. 아래 단어 목록으로 마무리 복습을 하거나, 처음부터 다시 시작할 수 있습니다.</p>
+      <button class="btn mint" id="fcRestart">🔁 전체 단어로 다시 시작</button>`;
+  }
+  body+=`</div>`;
+  res.innerHTML=body;
+  const nr=document.getElementById('fcNextRound');
+  if(nr) nr.onclick=()=>{ fcRound++; fcStartRound(review); res.scrollIntoView({behavior:'smooth',block:'start'}); };
+  const rs=document.getElementById('fcRestart');
+  if(rs) rs.onclick=()=>{ fcRound=1; for(const k in fcStatus)delete fcStatus[k]; fcStartRound(VOCAB.map((v,i)=>i)); };
+}
+
+document.getElementById('fcBegin').onclick=()=>{ fcRound=1; for(const k in fcStatus)delete fcStatus[k]; fcStartRound(VOCAB.map((v,i)=>i)); };
+
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('v-vocab').classList.contains('active'))return;
+  if(document.getElementById('fcPlay').style.display==='none')return;
+  if(e.code==='Space'){e.preventDefault();flashcard.click();}
+  if(e.code==='ArrowLeft'){e.preventDefault();fcSort('left');}
+  if(e.code==='ArrowUp'){e.preventDefault();fcSort('up');}
+  if(e.code==='ArrowRight'){e.preventDefault();fcSort('right');}
+});
+
+// list — 영단어를 클릭하면 발음
+document.getElementById('fcList').innerHTML=VOCAB.map(v=>`<div class="fc-li"><b class="sp" data-w="${v[0].replace(/"/g,'')}" title="클릭하면 발음">${v[0]}</b><span>${v[1]}</span></div>`).join('');
+document.querySelectorAll('#fcList .sp').forEach(s=>s.onclick=()=>speak(s.dataset.w, null));
+
+/* ============== 직독직해 ============== */
+let ddCur=0, ddMode='en2ko';
+const ddPick=document.getElementById('ddPick');
+ddPick.innerHTML=PASSAGES.map((p,i)=>`<button class="pp ${i===0?'active':''}" data-i="${i}">${p.name}</button>`).join('');
+function renderDD(){
+  const p=PASSAGES[ddCur];
+  const body=document.getElementById('ddBody');
+  body.innerHTML=p.sentences.map((s,si)=>ddSentMarkup(p,s,si)).join('');
+  body.querySelectorAll('.dd-sent').forEach(node=>ddBindSent(p,node));
+}
+// 한 문장의 HTML 생성
+function ddSentMarkup(p,s,si){
+  const rows=s.chunks.map((c,ci)=>{
+    let enCell, koCell;
+    if(ddMode==='all'){
+      enCell=`<div class="dd-cell en revealed" data-speak="${si}-${ci}" title="클릭하면 발음">${c[0]}</div>`;
+      koCell=`<div class="dd-cell ko revealed">${c[1]}</div>`;
+    }else if(ddMode==='en2ko'){
+      enCell=`<div class="dd-cell en revealed" data-speak="${si}-${ci}" title="클릭하면 발음">${c[0]}</div>`;
+      koCell=`<div class="dd-cell ko" data-reveal="${si}-${ci}-ko"><span class="masked">👆 해석 보기</span></div>`;
+    }else{ // ko2en
+      enCell=`<div class="dd-cell en" data-reveal="${si}-${ci}-en"><span class="masked">👆 영어 보기</span></div>`;
+      koCell=`<div class="dd-cell ko revealed">${c[1]}</div>`;
+    }
+    return `<div class="dd-chunk-row">${enCell}<div class="dd-slash">/</div>${koCell}</div>`;
+  }).join('');
+  return `<div class="dd-sent" data-sent="${si}"><div class="num">문장 ${si+1}<button class="dd-redo" data-redo="${si}" title="이 문장 다시 하기">↻ 다시</button></div>
+      <div class="dd-full-en" data-speak-full="${si}" title="클릭하면 발음">${s.en}</div>
+      <div class="dd-full-ko">${s.ko}</div>
+      ${rows}</div>`;
+}
+// 한 문장 노드의 이벤트 바인딩
+function ddBindSent(p,node){
+  // 가려진 칸 클릭 → 공개 (영어면 공개 후 발음)
+  node.querySelectorAll('.dd-cell[data-reveal]').forEach(cell=>{
+    cell.onclick=()=>{
+      const [si,ci,kind]=cell.dataset.reveal.split('-');
+      const c=p.sentences[si].chunks[ci];
+      cell.textContent = kind==='ko'? c[1] : c[0];
+      cell.classList.add('revealed');
+      cell.removeAttribute('data-reveal');
+      if(kind==='en'){ cell.setAttribute('data-speak',si+'-'+ci); cell.setAttribute('title','클릭하면 발음'); speak(c[0],null); cell.onclick=()=>speak(p.sentences[si].chunks[ci][0],null); }
+    };
+  });
+  // 표시된 영어 의미단위 클릭 → 발음
+  node.querySelectorAll('.dd-cell.en[data-speak]').forEach(cell=>{
+    cell.onclick=()=>{const [si,ci]=cell.dataset.speak.split('-');speak(p.sentences[si].chunks[ci][0],null);};
+  });
+  // 전체 영문 클릭 → 문장 발음
+  node.querySelectorAll('.dd-full-en[data-speak-full]').forEach(el=>{
+    el.onclick=()=>speak(p.sentences[el.dataset.speakFull].en, null);
+  });
+  // 다시 하기 → 이 문장만 초기화
+  const redo=node.querySelector('.dd-redo');
+  if(redo) redo.onclick=()=>{
+    const si=+redo.dataset.redo;
+    const fresh=document.createElement('div');
+    fresh.innerHTML=ddSentMarkup(p,p.sentences[si],si);
+    const newNode=fresh.firstElementChild;
+    node.replaceWith(newNode);
+    ddBindSent(p,newNode);
+  };
+}
+ddPick.querySelectorAll('.pp').forEach(b=>b.onclick=()=>{
+  ddPick.querySelectorAll('.pp').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');ddCur=+b.dataset.i;renderDD();
+});
+document.querySelectorAll('[data-ddm]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-ddm]').forEach(x=>{x.classList.remove('violet');x.classList.add('ghost');});
+  b.classList.remove('ghost');b.classList.add('violet');
+  ddMode=b.dataset.ddm;
+  const leg=document.getElementById('ddLegend');
+  leg.innerHTML = ddMode==='en2ko'?'💡 영어를 보고 해석을 떠올린 뒤, 오른쪽 가려진 칸을 클릭해 확인하세요. 영어를 클릭하면 발음이 나옵니다. 🔊':
+                  ddMode==='ko2en'?'💡 해석을 보고 영어를 떠올린 뒤, 왼쪽 가려진 칸을 클릭하면 영어가 나타나며 발음됩니다. 🔊':
+                  '💡 영어와 해석이 모두 표시됩니다. 영어 문장이나 의미 단위를 클릭하면 발음이 나옵니다. 🔊';
+  renderDD();
+});
+renderDD();
+
+/* ============== 영작 ============== */
+let wrCur=0, wrMode='scramble';
+const wrPick=document.getElementById('wrPick');
+// group WRITE by 4 (matches 4 passages roughly) -> show all together but allow mode
+wrPick.style.display='none';
+document.querySelectorAll('[data-wm]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-wm]').forEach(x=>{x.classList.remove('gold');x.classList.add('ghost');});
+  b.classList.remove('ghost');b.classList.add('gold');
+  wrMode=b.dataset.wm;renderWrite();
+});
+function scrambleWords(s){return s.replace(/\.$/,'').split(' ').sort(()=>Math.random()-.5);}
+// 채점용 정규화 (대소문자/문장부호/공백 무시한 비교 토큰)
+function wrNorm(s){return s.toLowerCase().replace(/[.,:!?'"]/g,'').replace(/\s+/g,' ').trim();}
+// 사용자 답과 정답을 단어 단위로 비교해 diff HTML 생성
+function wrDiff(userText, answer){
+  const u=userText.trim().split(/\s+/).filter(Boolean);
+  const a=answer.replace(/\.$/,'').split(/\s+/);
+  const out=[];
+  for(let k=0;k<Math.max(u.length,a.length);k++){
+    const uw=u[k], aw=a[k];
+    if(uw===undefined){ out.push(`<span class="d-miss">[${aw}]</span>`); continue; }
+    if(aw===undefined){ out.push(`<span class="d-extra">${uw}</span>`); continue; }
+    if(wrNorm(uw)===wrNorm(aw)) out.push(`<span class="d-ok">${uw}</span>`);
+    else out.push(`<span class="d-wrong">${uw}<sub>→${aw}</sub></span>`);
+  }
+  return out.join(' ');
+}
+function renderWrite(){
+  const body=document.getElementById('wrBody');
+  body.innerHTML=WRITE.map((w,i)=>{
+    if(wrMode==='type'){
+      return `<div class="wr-item"><div class="wr-ko">${i+1}. ${w.ko}</div>
+        <textarea id="wr${i}" placeholder="여기에 영어로 작성하세요..."></textarea>
+        <div class="row" style="margin-top:8px"><button class="btn mint" data-grade="${i}">채점</button><button class="btn ghost" onclick="document.getElementById('wa${i}').classList.add('show')">정답 확인</button><button class="btn ghost" data-wredo="${i}">↻ 다시</button></div>
+        <div class="wr-result" id="wres${i}"></div>
+        <div class="wr-ans" id="wa${i}">✅ ${w.en}</div></div>`;
+    }else if(wrMode==='hint'){
+      return `<div class="wr-item"><div class="wr-ko">${i+1}. ${w.ko}</div>
+        <div class="wr-hint">💡 ${w.hint}</div>
+        <textarea id="wr${i}" placeholder="힌트를 참고해 작성하세요..."></textarea>
+        <div class="row" style="margin-top:8px"><button class="btn mint" data-grade="${i}">채점</button><button class="btn ghost" onclick="document.getElementById('wa${i}').classList.add('show')">정답 확인</button><button class="btn ghost" data-wredo="${i}">↻ 다시</button></div>
+        <div class="wr-result" id="wres${i}"></div>
+        <div class="wr-ans" id="wa${i}">✅ ${w.en}</div></div>`;
+    }else{ // scramble
+      const words=scrambleWords(w.en);
+      return `<div class="wr-item"><div class="wr-ko">${i+1}. ${w.ko}</div>
+        <div class="scr-slot" id="slot${i}"></div>
+        <div class="scr-bank" id="bank${i}">${words.map(x=>`<span class="word">${x}</span>`).join('')}</div>
+        <div class="scr-check row"><button class="btn mint" data-ck="${i}">확인</button>
+        <button class="btn ghost" onclick="document.getElementById('wa${i}').classList.add('show')">정답</button>
+        <button class="btn ghost" data-wredo="${i}">↻ 다시</button>
+        <span id="msg${i}" style="font-weight:700"></span></div>
+        <div class="wr-result" id="wres${i}"></div>
+        <div class="wr-ans" id="wa${i}">✅ ${w.en}</div></div>`;
+    }
+  }).join('');
+  if(wrMode==='scramble'){
+    WRITE.forEach((w,i)=>{
+      const slot=document.getElementById('slot'+i), bank=document.getElementById('bank'+i);
+      bank.querySelectorAll('.word').forEach(wd=>wd.onclick=()=>slot.appendChild(wd));
+      slot.onclick=e=>{if(e.target.classList.contains('word'))bank.appendChild(e.target);};
+    });
+    document.querySelectorAll('[data-ck]').forEach(btn=>btn.onclick=()=>{
+      const i=+btn.dataset.ck;
+      const built=[...document.getElementById('slot'+i).querySelectorAll('.word')].map(x=>x.textContent).join(' ');
+      const target=WRITE[i].en.replace(/\.$/,'');
+      const msg=document.getElementById('msg'+i);
+      if(built===target){msg.textContent='🎉 정답!';msg.style.color='var(--ok)';document.getElementById('slot'+i).classList.add('correct-flash');document.getElementById('wres'+i).innerHTML='';}
+      else{
+        msg.textContent='다시 시도';msg.style.color='var(--bad)';
+        // 틀린 부분 비교 표시
+        document.getElementById('wres'+i).innerHTML=`<div class="wr-diff-box"><div class="wr-diff-row"><b>내 답:</b> ${wrDiff(built,WRITE[i].en)}</div><div class="wr-diff-row"><b>정답:</b> <span class="d-answer">${WRITE[i].en}</span></div></div>`;
+      }
+    });
+  }
+  // type/hint 채점
+  document.querySelectorAll('[data-grade]').forEach(btn=>btn.onclick=()=>{
+    const i=+btn.dataset.grade;
+    const built=document.getElementById('wr'+i).value;
+    const res=document.getElementById('wres'+i);
+    if(!built.trim()){res.innerHTML='<div class="wr-diff-box" style="color:var(--muted)">먼저 영어 문장을 입력하세요.</div>';return;}
+    if(wrNorm(built)===wrNorm(WRITE[i].en)){
+      res.innerHTML='<div class="wr-diff-box" style="color:var(--ok);font-weight:700">🎉 정답입니다!</div>';
+    }else{
+      res.innerHTML=`<div class="wr-diff-box"><div class="wr-diff-row"><b>내 답:</b> ${wrDiff(built,WRITE[i].en)}</div><div class="wr-diff-row"><b>정답:</b> <span class="d-answer">${WRITE[i].en}</span></div></div>`;
+    }
+  });
+  // 공통 다시 하기 (해당 문항 입력/결과 초기화)
+  document.querySelectorAll('[data-wredo]').forEach(btn=>btn.onclick=()=>{
+    const i=+btn.dataset.wredo;
+    const res=document.getElementById('wres'+i); if(res)res.innerHTML='';
+    const ans=document.getElementById('wa'+i); if(ans)ans.classList.remove('show');
+    if(wrMode==='scramble'){
+      const slot=document.getElementById('slot'+i), bank=document.getElementById('bank'+i), msg=document.getElementById('msg'+i);
+      slot.classList.remove('correct-flash');
+      if(msg)msg.textContent='';
+      // 슬롯의 단어를 다시 섞어 bank로 되돌림
+      [...slot.querySelectorAll('.word')].forEach(wd=>bank.appendChild(wd));
+      const shuffled=[...bank.querySelectorAll('.word')].sort(()=>Math.random()-.5);
+      shuffled.forEach(wd=>bank.appendChild(wd));
+    }else{
+      const ta=document.getElementById('wr'+i); if(ta)ta.value='';
+    }
+  });
+}
+renderWrite();
+
+/* ============== 문법 게임 ============== */
+document.getElementById('gramTotal').textContent=GRAMMAR.length;
+let gOrder=[], gIdx=0, gScore=0, gStreak=0, gWrong=[];
+function startGram(){
+  gOrder=[...GRAMMAR.keys()].sort(()=>Math.random()-.5);
+  gIdx=0;gScore=0;gStreak=0;gWrong=[];
+  document.getElementById('gramHome').style.display='none';
+  document.getElementById('gramPlay').style.display='block';
+  showGramQ();
+}
+document.getElementById('gramStart').onclick=startGram;
+document.getElementById('gramByType').onclick=()=>{
+  document.getElementById('gramHome').style.display='none';
+  document.getElementById('gramPlay').style.display='block';
+  document.getElementById('gramQ').innerHTML=GRAMMAR.map(g=>`<div class="gm-q"><div class="gm-tag">${g.type}</div><div class="qt">${g.q}</div><div class="gm-exp show">정답: <b>${g.opts[g.a]}</b> — ${g.exp}</div></div>`).join('');
+  document.getElementById('gramNext').style.display='none';
+  document.querySelector('.gm-score').style.display='none';
+};
+function showGramQ(){
+  document.querySelector('.gm-score').style.display='flex';
+  const g=GRAMMAR[gOrder[gIdx]];
+  document.getElementById('gsScore').textContent=gScore;
+  document.getElementById('gsStreak').textContent=gStreak;
+  document.getElementById('gsNum').textContent=(gIdx+1)+'/'+GRAMMAR.length;
+  document.getElementById('gramNext').style.display='none';
+  document.getElementById('gramQ').innerHTML=
+   `<div class="gm-q"><div class="gm-tag">${g.type}</div><div class="qt">${g.q}</div>
+    <div id="gOpts">${g.opts.map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(9312+i)} ${o}</button>`).join('')}</div>
+    <div class="gm-exp" id="gExp"></div></div>`;
+  document.querySelectorAll('#gOpts .opt').forEach(o=>o.onclick=()=>{
+    const pick=+o.dataset.i;const correct=g.a;
+    document.querySelectorAll('#gOpts .opt').forEach(x=>{x.disabled=true;
+      if(+x.dataset.i===correct)x.classList.add('correct');});
+    if(pick===correct){o.classList.add('correct');gScore+=10;gStreak++;if(gStreak>=3)gScore+=5;}
+    else{o.classList.add('wrong');gStreak=0;gWrong.push(gOrder[gIdx]);}
+    document.getElementById('gsScore').textContent=gScore;
+    document.getElementById('gsStreak').textContent=gStreak;
+    const exp=document.getElementById('gExp');exp.classList.add('show');
+    exp.innerHTML=(pick===correct?'✅ 정답! ':'❌ 정답: <b>'+g.opts[correct]+'</b><br>')+g.exp;
+    document.getElementById('gramNext').style.display='inline-block';
+  });
+}
+document.getElementById('gramNext').onclick=()=>{
+  gIdx++;
+  if(gIdx<GRAMMAR.length){showGramQ();}
+  else{showGramResult();}
+};
+function showGramResult(){
+  const pct=Math.round(gScore/(GRAMMAR.length*10)*100);
+  let msg=pct>=90?'완벽해요! 시험 준비 끝 🏆':pct>=70?'잘했어요! 조금만 더 💪':'복습이 필요해요 📚';
+  document.getElementById('gramQ').innerHTML=
+   `<div class="gm-result"><div class="gm-tag">RESULT</div><h3>${msg}</h3>
+    <div class="big">${gScore}점</div>
+    <p style="color:var(--muted);margin-top:8px">정답률 ${pct}% · 틀린 문제 ${gWrong.length}개</p>
+    <div class="row" style="justify-content:center;margin-top:18px">
+      <button class="btn violet" onclick="startGramAgain()">다시 풀기</button>
+      ${gWrong.length?'<button class="btn gold" onclick="reviewWrong()">틀린 문제 복습</button>':''}
+    </div></div>`;
+  document.getElementById('gramNext').style.display='none';
+}
+window.startGramAgain=startGram;
+window.reviewWrong=()=>{
+  document.querySelector('.gm-score').style.display='none';
+  document.getElementById('gramQ').innerHTML='<div class="gm-tag" style="margin-bottom:12px">틀린 문제 복습</div>'+
+   gWrong.map(idx=>{const g=GRAMMAR[idx];return `<div class="gm-q"><div class="gm-tag">${g.type}</div><div class="qt">${g.q}</div><div class="gm-exp show">정답: <b>${g.opts[g.a]}</b> — ${g.exp}</div></div>`;}).join('');
+  document.getElementById('gramNext').style.display='none';
+};
+
+/* ============== 변형문제 ============== */
+let vtCur='p1';
+const vtPick=document.getElementById('vtPick');
+vtPick.innerHTML=PASSAGES.map((p,i)=>`<button class="pp ${i===0?'active':''}" data-id="${p.id}">${p.name}</button>`).join('');
+function renderVT(){
+  const p=PASSAGES.find(x=>x.id===vtCur);
+  const list=VARIANTS[vtCur];
+  let html=`<div class="vt-passage-box"><div class="vt-passage-title">📖 [${p.title}] 다음 글을 읽고 물음에 답하시오.</div><div class="vt-passage-full">${p.full}</div></div>`;
+  html+=list.map((v,i)=>{
+    let opts='';
+    if(v.opts) opts='<div class="vt-opts">'+v.opts.map((o,j)=>`<div class="vt-opt">${String.fromCharCode(9312+j)} ${o}</div>`).join('')+'</div>';
+    const sentence = v.sentence?`<div class="vt-sentence">${v.sentence}</div>`:'';
+    return `<div class="vt-q"><div class="num">Q${i+1}</div><div class="type">${v.type}</div>
+      <div class="q">${v.q}</div>
+      ${sentence}
+      ${opts}
+      <button class="btn ghost vt-ans-btn" onclick="document.getElementById('vt-${vtCur}-${i}').classList.toggle('show')">정답·해설 보기</button>
+      <div class="vt-ans" id="vt-${vtCur}-${i}">${v.ans}</div></div>`;
+  }).join('');
+  document.getElementById('vtBody').innerHTML=html;
+}
+vtPick.querySelectorAll('.pp').forEach(b=>b.onclick=()=>{
+  vtPick.querySelectorAll('.pp').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');vtCur=b.dataset.id;renderVT();
+});
+renderVT();
+</script>
+</body>
+</html>
