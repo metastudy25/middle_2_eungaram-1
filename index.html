@@ -350,7 +350,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:40px 0 10px;m
 
 <footer>
   미사이든학원 · 이든관리형학습센터 &nbsp;|&nbsp; The 8 Pillars 학습 시스템<br>
-  <span class="sig"> metastudy </span>
+  <span class="sig"> Metastudy </span>
 </footer>
 
 <script>
@@ -615,6 +615,9 @@ function fcShowDropGuide(){
 flashcard.addEventListener('click',()=>{
   if(fcDrag.moved){fcDrag.moved=false;return;} // 드래그 후의 click 무시
   fcFlipped=!fcFlipped;
+  // 드래그로 남았을 수 있는 인라인 스타일을 비워, flip 클래스 토글이 항상 시각적으로 반영되게 함
+  flashcard.style.transform='';
+  flashcard.style.opacity='';
   flashcard.classList.toggle('flipped',fcFlipped);
   const showingEnglish = fcEng2Kor ? !fcFlipped : fcFlipped;
   if(showingEnglish) speak(VOCAB[fcQueue[fcIdx]][0], null);
@@ -671,9 +674,14 @@ function fcEndDrag(){
     flashcard.style.opacity='0';
     setTimeout(()=>{ flashcard.classList.remove('flyout'); fcSort(dir); },330);
   }else{
-    // 원위치
-    flashcard.style.transform=fcFlipped?'rotateY(180deg)':'';
-    flashcard.style.opacity='';
+    // 원위치 — 거의 안 움직인 '탭'이면 인라인 스타일을 비워 클릭 뒤집기가 정상 동작하도록 함
+    if(fcDrag.moved){
+      flashcard.style.transform=fcFlipped?'rotateY(180deg)':'';
+      flashcard.style.opacity='';
+    }else{
+      flashcard.style.transform='';
+      flashcard.style.opacity='';
+    }
   }
 }
 flashcard.addEventListener('pointerup',fcEndDrag);
