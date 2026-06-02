@@ -109,8 +109,9 @@ section.view.active{display:block;animation:fade .35s ease}
 .btn.sort-right{background:var(--ok);color:#04231c}
 /* 드래그 분류 */
 .fc-dropguide{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
-.drop-zone{flex:1;text-align:center;padding:10px 6px;border-radius:10px;font-weight:800;font-size:13px;border:1px dashed var(--line);transition:.15s}
+.drop-zone{flex:1;text-align:center;padding:10px 6px;border-radius:10px;font-weight:800;font-size:13px;border:1px dashed var(--line);transition:.15s;cursor:pointer}
 .drop-zone.left{color:var(--rose)} .drop-zone.up{color:var(--blue)} .drop-zone.right{color:var(--ok)}
+.drop-zone:hover{transform:translateY(-2px);filter:brightness(1.2)}
 .drop-zone.left.hot{background:rgba(255,92,108,.2);border-color:var(--rose)}
 .drop-zone.up.hot{background:rgba(90,169,255,.2);border-color:var(--blue)}
 .drop-zone.right.hot{background:rgba(61,220,151,.2);border-color:var(--ok)}
@@ -277,11 +278,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:40px 0 10px;m
     </div>
     <p class="fc-hint" id="fcFlipHint">👆 카드를 클릭해 뜻을 확인하세요</p>
     <div class="fc-dropguide" id="fcDropGuide" style="display:none">
-      <span class="drop-zone left">⬅️ 모름</span>
-      <span class="drop-zone up">⬆️ 잠시 후</span>
-      <span class="drop-zone right">바로 떠오름 ➡️</span>
+      <span class="drop-zone left" data-sort="left">⬅️ 모름</span>
+      <span class="drop-zone up" data-sort="up">⬆️ 잠시 후</span>
+      <span class="drop-zone right" data-sort="right">바로 떠오름 ➡️</span>
     </div>
-    <p class="fc-hint" id="fcDragHint" style="display:none">카드를 잡아서 ⬅️왼쪽(모름) · ⬆️위(잠시 후) · ➡️오른쪽(바로)으로 밀어 보내세요</p>
+    <p class="fc-hint" id="fcDragHint" style="display:none">아래 버튼을 클릭하거나, 카드를 잡아서 ⬅️왼쪽 · ⬆️위 · ➡️오른쪽으로 밀어 보내세요</p>
     <p class="fc-hint">키보드: ← (모름) · ↑ (잠시 후) · → (바로) · 스페이스(뒤집기)</p>
   </div>
 
@@ -350,7 +351,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:40px 0 10px;m
 
 <footer>
   미사이든학원 · 이든관리형학습센터 &nbsp;|&nbsp; The 8 Pillars 학습 시스템<br>
-  <span class="sig"> Metastudy </span>
+  <span class="sig">원장 황붕주</span>
 </footer>
 
 <script>
@@ -686,6 +687,9 @@ function fcEndDrag(){
 }
 flashcard.addEventListener('pointerup',fcEndDrag);
 flashcard.addEventListener('pointercancel',fcEndDrag);
+
+// 드롭존 클릭으로도 분류 가능
+document.querySelectorAll('.drop-zone[data-sort]').forEach(z=>z.onclick=()=>fcSort(z.dataset.sort));
 
 function fcSort(dir){
   if(!fcFlipped) return; // 뒤집어 확인한 뒤에만 분류
